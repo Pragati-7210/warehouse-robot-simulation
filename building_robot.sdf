@@ -258,6 +258,10 @@
                 <child>camera_link</child>
             </joint>
 
+            <frame name="imu_link" attached_to="chassis">
+                <pose>0 0 0.25 0 0 0</pose>
+            </frame>
+
             <!--left wheel joint-->
             <joint name='left_wheel_joint' type='revolute'>
                 <pose relative_to='left_wheel'/>
