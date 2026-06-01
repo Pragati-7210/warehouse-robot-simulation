@@ -58,11 +58,23 @@
             </link>
         </model>
 
-        <model name='vehicle_blue' canonical_link='chassis'>
+        <model name='vehicle_blue' canonical_link='base_link'>
+        <plugin
+            filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+
+            <wheel_separation>1.2</wheel_separation>
+            <wheel_radius>0.4</wheel_radius>
+
+            <topic>cmd_vel</topic>
+        </plugin>
             <pose relative_to='world'>0 0 0 0 0 0</pose>   <!--the pose is relative to the world by default-->
 
-            <!--chassis-->
-            <link name='chassis'>
+            <!--base_link-->
+            <link name='base_link'>
                 <pose relative_to='__model__'>0.5 0 0.4 0 0 0</pose>
                 <inertial> <!--inertial properties of the link mass, inertia matix-->
                     <mass>1.14395</mass>
@@ -99,7 +111,7 @@
 
             <!--Left wheel-->
             <link name='left_wheel'>
-                <pose relative_to="chassis">-0.5 0.6 0 -1.5707 0 0</pose> <!--angles are in radian-->
+                <pose relative_to="base_link">-0.5 0.6 0 -1.5707 0 0</pose> <!--angles are in radian-->
                 <inertial>
                     <mass>1</mass>
                     <inertia>
@@ -136,7 +148,7 @@
 
             <!--The same as left wheel but with different position-->
             <link name='right_wheel'>
-                <pose relative_to="chassis">-0.5 -0.6 0 -1.5707 0 0</pose> <!--angles are in radian-->
+                <pose relative_to="base_link">-0.5 -0.6 0 -1.5707 0 0</pose> <!--angles are in radian-->
                 <inertial>
                     <mass>1</mass>
                     <inertia>
@@ -172,7 +184,7 @@
             </link>
 
             <!--arbitrary frame-->
-            <frame name="caster_frame" attached_to='chassis'>
+            <frame name="caster_frame" attached_to='base_link'>
                 <pose>0.8 0 -0.2 0 0 0</pose>
             </frame>
 
@@ -213,7 +225,7 @@
 
             <!---lidar-->
             <link name="lidar_link">
-                <pose relative_to="chassis">0.6 0 0.35 0 0 0</pose>
+                <pose relative_to="base_link">0.6 0 0.35 0 0 0</pose>
 
                 <visual name="lidar_visual">
                     <geometry>
@@ -231,13 +243,13 @@
             </link>
             
             <joint name="lidar_joint" type="fixed">
-                <parent>chassis</parent>
+                <parent>base_link</parent>
                 <child>lidar_link</child>
             </joint>
 
             <!--camera-->
             <link name="camera_link">
-                <pose relative_to="chassis">0.8 0 0.4 0 0 0</pose>
+                <pose relative_to="base_link">0.8 0 0.4 0 0 0</pose>
 
                 <visual name="camera_visual">
                     <geometry>
@@ -254,18 +266,37 @@
             </link>
 
             <joint name="camera_joint" type="fixed">
-                <parent>chassis</parent>
+                <parent>base_link</parent>
                 <child>camera_link</child>
             </joint>
 
-            <frame name="imu_link" attached_to="chassis">
-                <pose>0 0 0.25 0 0 0</pose>
-            </frame>
+            <!--imu-->
+            <link name="imu_link">
+            <pose relative_to="base_link">0 0 0.25 0 0 0</pose>
+
+            <visual name="imu_visual">
+                <geometry>
+                    <box>
+                        <size>0.04 0.04 0.04</size>
+                    </box>
+                </geometry>
+
+                <material>
+                    <ambient>1 0 1 1</ambient>
+                    <diffuse>1 0 1 1</diffuse>
+                </material>
+            </visual>
+        </link>
+
+        <joint name="imu_joint" type="fixed">
+            <parent>base_link</parent>
+            <child>imu_link</child>
+        </joint>
 
             <!--left wheel joint-->
             <joint name='left_wheel_joint' type='revolute'>
                 <pose relative_to='left_wheel'/>
-                <parent>chassis</parent>
+                <parent>base_link</parent>
                 <child>left_wheel</child>
                 <axis>
                     <xyz expressed_in='__model__'>0 1 0</xyz> <!--can be descired to any frame or even arbitrary frames-->
@@ -279,7 +310,7 @@
             <!--right wheel joint-->
             <joint name='right_wheel_joint' type='revolute'>
                 <pose relative_to='right_wheel'/>
-                <parent>chassis</parent>
+                <parent>base_link</parent>
                 <child>right_wheel</child>
                 <axis>
                     <xyz expressed_in='__model__'>0 1 0</xyz>
@@ -292,7 +323,7 @@
 
             <!--caster wheel joint--> <!--pose defult value is the child-->
             <joint name='caster_wheel' type='ball'>
-                <parent>chassis</parent>
+                <parent>base_link</parent>
                 <child>caster</child>
             </joint>
         </model>
