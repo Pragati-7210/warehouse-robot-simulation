@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <sdf version="1.8">
-    <world name="car_world">
+    <world name="hospital_world">
         <physics name="1ms" type="ignored">
             <max_step_size>0.001</max_step_size>
             <real_time_factor>1.0</real_time_factor>
@@ -240,6 +240,57 @@
                         <diffuse>0 0 0 1</diffuse>
                     </material>
                 </visual>
+                <collision name="lidar_collision">
+                    <geometry>
+                        <cylinder>
+                            <radius>0.05</radius>
+                            <length>0.05</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            <sensor name="lidar_sensor" type="gpu_lidar">
+
+                <always_on>true</always_on>
+
+                <visualize>true</visualize>
+
+                <update_rate>10</update_rate>
+
+                <topic>/scan</topic>
+
+                <gz_frame_id>lidar_link</gz_frame_id>
+
+                <ray>
+
+                    <scan>
+
+                        <horizontal>
+
+                            <samples>360</samples>
+
+                            <resolution>1</resolution>
+
+                            <min_angle>-3.14159</min_angle>
+
+                            <max_angle>3.14159</max_angle>
+
+                        </horizontal>
+
+                    </scan>
+
+                    <range>
+
+                        <min>0.1</min>
+
+                        <max>15</max>
+
+                        <resolution>0.01</resolution>
+
+                    </range>
+
+                </ray>
+
+            </sensor>
             </link>
             
             <joint name="lidar_joint" type="fixed">
